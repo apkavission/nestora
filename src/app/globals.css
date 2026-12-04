@@ -1,26 +1,377 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 500ms ease,
+    color 500ms ease;
 }
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Smooth theme transition */
+body,
+header,
+main,
+section,
+footer,
+article,
+aside,
+nav,
+input,
+select,
+button {
+  transition:
+    background-color 450ms ease,
+    color 450ms ease,
+    border-color 450ms ease,
+    box-shadow 450ms ease;
+}
+
+/* Hero background cinematic zoom */
+.hero-background {
+  transform: scale(1.02);
+  animation: heroZoom 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.09) translate3d(-0.5%, 0.5%, 0);
+  }
+
+  100% {
+    transform: scale(1.14) translate3d(0.5%, -0.5%, 0);
+  }
+}
+
+/* Cinematic gradient */
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 44, 37, 0.96) 0%,
+      rgba(16, 44, 37, 0.70) 48%,
+      rgba(16, 44, 37, 0.12) 100%
+    );
+}
+
+/* Hero content entrance */
+.hero-content {
+  animation: fadeUp 1s ease-out both;
+}
+
+.hero-search {
+  animation: fadeUp 1s ease-out 0.3s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.hero-glow {
+  animation: glowFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes glowFloat {
+  from {
+    transform: translate3d(0, -10px, 0) scale(0.95);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate3d(-25px, 25px, 0) scale(1.15);
+    opacity: 1;
+  }
+}
+
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Destination image animation */
+.destination-card {
+  isolation: isolate;
+}
+
+.destination-image {
+  will-change: transform;
+}
+
+/* Property cards */
+.property-card {
+  animation: cardReveal 700ms ease both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Image hover */
+.property-image {
+  will-change: transform;
+}
+
+/* Smooth category filter */
+.destination-card,
+.property-card {
+  transition:
+    transform 400ms ease,
+    opacity 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-card {
+    animation: none;
+  }
+
+  .destination-image,
+  .property-image {
+    transition: none;
+  }
+}
+
+
+/* ========================================
+   NESTORA PREMIUM LOADER
+======================================== */
+
+.nestora-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(177, 125, 67, 0.16), transparent 48%),
+    #173f35;
+  color: #faf9f6;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.nestora-loader-full {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.nestora-loader-inline {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  border-radius: 20px;
+}
+
+.nestora-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nestora-orbit {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.nestora-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(244, 184, 96, 0.45);
+  border-radius: 50%;
+}
+
+.nestora-ring-one {
+  animation: nestora-spin 5s linear infinite;
+}
+
+.nestora-ring-two {
+  inset: 10px;
+  border-color: rgba(250, 249, 246, 0.35);
+  border-style: dashed;
+  animation: nestora-spin-reverse 8s linear infinite;
+}
+
+.nestora-ring-three {
+  inset: 20px;
+  border-color: rgba(244, 184, 96, 0.65);
+  animation: nestora-pulse 2s ease-in-out infinite;
+}
+
+.nestora-loader-logo {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #f4b860, #a36d35);
+  color: #173f35;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  box-shadow: 0 0 35px rgba(244, 184, 96, 0.35);
+  animation: nestora-logo-glow 2s ease-in-out infinite;
+}
+
+.nestora-orbit-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f4b860;
+  box-shadow: 0 0 12px rgba(244, 184, 96, 0.9);
+}
+
+.nestora-orbit-dot.dot-one {
+  top: 5px;
+  left: 54px;
+}
+
+.nestora-orbit-dot.dot-two {
+  right: 1px;
+  bottom: 27px;
+  width: 6px;
+  height: 6px;
+}
+
+.nestora-orbit-dot.dot-three {
+  left: 8px;
+  bottom: 22px;
+  width: 5px;
+  height: 5px;
+}
+
+.nestora-loader-brand {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  padding-left: 7px;
+  color: #faf9f6;
+  animation: nestora-fade 2s ease-in-out infinite;
+}
+
+.nestora-loader-message {
+  margin-top: 12px;
+  color: rgba(250, 249, 246, 0.68);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.nestora-progress {
+  width: 150px;
+  height: 3px;
+  margin-top: 27px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(250, 249, 246, 0.15);
+}
+
+.nestora-progress-bar {
+  width: 40%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #a36d35, #f4b860, #faf9f6);
+  animation: nestora-progress-move 1.5s ease-in-out infinite;
+}
+
+@keyframes nestora-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nestora-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes nestora-pulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.5; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes nestora-logo-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(244, 184, 96, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(244, 184, 96, 0.5); }
+}
+
+@keyframes nestora-fade {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes nestora-progress-move {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(380%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nestora-loader *,
+  .nestora-loader *::before,
+  .nestora-loader *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
